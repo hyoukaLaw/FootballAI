@@ -444,6 +444,8 @@ MonoBehaviour:
   RedStartPlayer: {fileID: 400217453}
   BlueStartPlayer: {fileID: 368359375}
   Field: {fileID: 619943738}
+  FormationLayout: {fileID: 0}
+  FieldSpecialZonesConfig: {fileID: 0}
   PossessionThreshold: 0.8
   GoalDistance: 1
   StealCooldownDuration: 0
@@ -1098,17 +1100,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 866144397}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 951537910}
-  m_Father: {fileID: 1819540578}
+  m_Father: {fileID: 959097875}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -64.54, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 4, y: -94}
   m_SizeDelta: {x: 130.5, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &866144399
@@ -1514,6 +1516,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1165583740}
+  - {fileID: 866144398}
   m_Father: {fileID: 1819540578}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
@@ -3083,7 +3086,6 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 866144398}
   - {fileID: 176023607}
   - {fileID: 176023611}
   - {fileID: 1670581562}

@@ -16,16 +16,12 @@ public class MatchDiagnosticsSystem
             for (int i = 0; i < context.FormationLayout.Zones.Count; i++)
             {
                 ZoneRect zone = context.FormationLayout.Zones[i];
-                if (zone == null)
-                    continue;
                 MyLog.LogInfo($"formationZone: id={zone.ZoneId} name={zone.DisplayName} center={zone.CenterXZ} size={zone.SizeXZ} priority={zone.Priority} enabled={zone.IsEnabled}");
             }
         }
         for (int i = 0; i < context.FieldSpecialZonesConfig.Zones.Count; i++)
         {
             ZoneRect zone = context.FieldSpecialZonesConfig.Zones[i];
-            if (zone == null)
-                continue;
             MyLog.LogInfo($"specialZone: id={zone.ZoneId} name={zone.DisplayName} center={zone.CenterXZ} size={zone.SizeXZ} priority={zone.Priority} enabled={zone.IsEnabled}");
         }
     }
@@ -42,13 +38,9 @@ public class MatchDiagnosticsSystem
         for (int i = 0; i < teamBluePlayers.Count; i++)
         {
             GameObject playerA = teamBluePlayers[i];
-            if (playerA == null)
-                continue;
             for (int j = i + 1; j < teamBluePlayers.Count; j++)
             {
                 GameObject playerB = teamBluePlayers[j];
-                if (playerB == null)
-                    continue;
                 float distance = Vector3.Distance(playerA.transform.position, playerB.transform.position);
                 if (distance < minDistance)
                     MyLog.LogError($"[BlueOverlap] {playerA.name} and {playerB.name} distance={distance:F3} (< {minDistance:F1})");

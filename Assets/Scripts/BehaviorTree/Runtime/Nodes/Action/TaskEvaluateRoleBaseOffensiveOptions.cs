@@ -602,7 +602,7 @@ namespace BehaviorTree.Runtime
             }
             
             public static float CalculatePassLineSafety(Vector3 start, Vector3 end, List<GameObject> enemies,
-                float interceptThreshold = FootballConstants.PassLineSafetyDefaultInterceptThreshold)
+                float interceptThreshold = FootballConstants.PASS_LINE_SAFETY_DEFAULT_INTERCEPT_THRESHOLD)
             {
                 float safetyScore = 1f; // 1.0 = 完全安全，0.0 = 极度危险
                 foreach(var enemy in enemies)

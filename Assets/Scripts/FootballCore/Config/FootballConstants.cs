@@ -55,7 +55,7 @@ public static class FootballConstants
     public static float BasePassScoreForward = 55f;
     public static float BasePassScoreMidfielder = 64f;
     public static float PassForwardDirectionBonus = 10f;
-    public const float PassLineSafetyDefaultInterceptThreshold = 3f; // 传球线路默认拦截阈值
+    public const float PASS_LINE_SAFETY_DEFAULT_INTERCEPT_THRESHOLD = 3f; // 传球线路默认拦截阈值
     public static float PassLineSafetyThreatPenaltyScale = 0.5f; // 单个拦截威胁惩罚系数
     public static float PassTargetSafetyBaseDistance = 2f; // 接应点危险距离
     public static float PassTargetSafetyThreatScale = 0.5f; // 接应点威胁缩放
@@ -115,9 +115,7 @@ public static class FootballConstants
     public static int SupportCandidateLayers = 1;
     public static float SupportCandidateLayerWidth = 5f;
     public static int SupportCandidatePointsPerLayer = 8;
-    public static int MarkCandidateLayers = 2; // was 3
     public static float MarkCandidateLayerWidth = 1f;
-    public static int MarkCandidatePointsPerLayer = 8; // was 8
     public static int MarkRelationalEnemyCount = 2;
     public static float MarkRelationalInterceptRatio = 0.7f;
     public static float MarkRelationalLateralOffset = 1.2f;

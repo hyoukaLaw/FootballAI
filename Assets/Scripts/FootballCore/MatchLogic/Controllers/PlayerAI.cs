@@ -14,9 +14,6 @@ public class PlayerStats
     [Header("移动属性")]
     [Range(2f, 10f)]
     public float MovementSpeed = 2.0f;
-    public float SprintMultiplier = 1.2f;
-    [Header("带球属性")]
-    public float TackledDistance = 1.6f;
     [Header("传球属性")]
     public float PassingSpeed = 10f;
     [Range(0.3f, 1.0f)]

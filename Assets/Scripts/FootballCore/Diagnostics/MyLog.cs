@@ -43,13 +43,11 @@ public static class MyLog
     private static bool PassesSampling(ref float lastLogTime, float minInterval)
     {
         if (minInterval <= 0f) return true;
-
         float now = Time.unscaledTime;
         if (now - lastLogTime < minInterval)
         {
             return false;
         }
-
         lastLogTime = now;
         return true;
     }
