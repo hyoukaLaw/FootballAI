@@ -9,8 +9,6 @@ namespace BehaviorTree.Runtime
 
         public override NodeState Evaluate()
         {
-            if (Blackboard.MatchContext == null || Blackboard.MatchContext.Ball == null)
-                return NodeState.FAILURE;
             Vector3 ballPos = Blackboard.MatchContext.Ball.transform.position;
             // 核心逻辑：把要去的地方，设为球当前的位置
             // 这样 TaskMoveToPosition 就会让你直接跑向球

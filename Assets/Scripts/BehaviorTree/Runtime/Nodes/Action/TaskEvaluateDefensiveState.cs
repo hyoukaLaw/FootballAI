@@ -63,18 +63,13 @@ namespace BehaviorTree.Runtime
         // 辅助：我是不是离目标点最近的队友？
         private bool IsClosestTeammateToTarget(Vector3 targetPos)
         {
-            if (Blackboard.MatchContext == null) return false;
-
             var teammates = Blackboard.MatchContext.GetTeammates(Blackboard.Owner);
-            if (teammates == null) return false;
-
             return FootballUtils.IsClosestTeammateToTarget(targetPos, Blackboard.Owner, teammates, 0.5f);
         }
 
         // 是防线上的最后一人，也应该上前拦截
         private bool IsLastDefensePlayer()
         {
-            if (Blackboard.MatchContext == null) return false;
             bool isLastDefense = true;
             var teammates = Blackboard.MatchContext.GetTeammates(Blackboard.Owner);
             float goalPosZ = Blackboard.MatchContext.GetMyGoalPosition(Blackboard.Owner).z;

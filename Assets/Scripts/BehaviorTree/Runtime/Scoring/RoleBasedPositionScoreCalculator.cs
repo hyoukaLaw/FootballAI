@@ -656,8 +656,6 @@ namespace BehaviorTree.Runtime
 
         private static MatchState DetermineMatchState(GameObject player, MatchContext context)
         {
-            if (context == null) return MatchState.ChasingBall;
-
             if (context.GetBallHolder() == null)
                 return MatchState.ChasingBall;
 

@@ -9,10 +9,6 @@ namespace BehaviorTree.Runtime
 
         public override NodeState Evaluate()
         {
-            // 防御性编程：检查上下文
-            if (Blackboard.MatchContext == null || Blackboard.MatchContext.Ball == null)
-                return NodeState.FAILURE;
-
             // 1. 如果球有人拿，那就不算 Loose Ball，我不去抢
             if (Blackboard.MatchContext.GetBallHolder() != null)
             {
@@ -20,13 +16,11 @@ namespace BehaviorTree.Runtime
             }
             // 2. 遍历所有队友（包括我自己），看谁离球最近
             GameObject ball = Blackboard.MatchContext.Ball;
-            if (ball == null) return NodeState.FAILURE;
             float myDist = Vector3.Distance(Blackboard.Owner.transform.position, ball.transform.position);
             // 假设我是最近的，尝试被推翻
             bool amIClosest = true;
 
             var teammates = Blackboard.MatchContext.GetTeammates(Blackboard.Owner);
-            if (teammates == null) return NodeState.FAILURE;
 
             foreach (var mate in teammates)
             {

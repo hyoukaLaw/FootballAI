@@ -190,12 +190,8 @@ namespace BehaviorTree.Runtime
 // === 辅助：检查路径是否安全 ===
         private bool IsPathClear(Vector3 start, Vector3 end)
         {
-            if (Blackboard.MatchContext == null) return true;
-
             var owner = Blackboard.Owner;
             var opponents = Blackboard.MatchContext.GetOpponents(owner);
-            if (opponents == null) return true;
-
             return FootballUtils.IsPathClear(start, end, opponents, FootballConstants.EnemyBlockDistanceThreshold);
         }
 
