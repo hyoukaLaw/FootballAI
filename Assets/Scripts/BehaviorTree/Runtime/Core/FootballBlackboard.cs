@@ -52,6 +52,8 @@ namespace BehaviorTree.Runtime
         public bool DebugShowCandidates = false;
         public bool DebugHasSelectedPosition = false;
         public Vector3 DebugSelectedPosition = Vector3.zero;
+        public bool HasLastRoleBasedTarget = false;
+        public Vector3 LastRoleBasedTarget = Vector3.zero;
 
         public bool IsPassingOutsideBall = false;
         public bool IsTestKickOutside = false;

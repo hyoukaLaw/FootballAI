@@ -31,5 +31,9 @@
 ## 说明
 - AI 工具用于辅助重构与方案推演，最终代码设计、实现与调参由本人完成。
 
+## 性能优化说明（无球跑位）
+- 候选点预算控制：无球跑位不是全场暴力采样，而是先按区域权重选择 Top 区域，再基于总预算 `ZoneCandidateTotalCap` 为各区域分配候选点额度，并按与当前球员距离做二次裁剪。这样能把评估规模控制在稳定上限，避免候选点数量随场景复杂度线性飙升。实现见 `Assets/Scripts/BehaviorTree/Runtime/Scoring/RoleBasedPositionScoreCalculator.cs`（`GenerateZoneCandidatesByBudget`、`TrimCandidatesByDistance`），参数见 `Assets/Scripts/FootballCore/Config/FootballConstants.cs`（`ZoneCandidateTotalCap` 等）。
+- 候选点去重 + 过滤链：候选点合并后会依次经过网格去重（降低近邻重复点评估）、队友重叠过滤（降低无效站位）和越界过滤（剔除球场外点位），仅保留有效候选进入打分环节。这样能减少后续评分计算量，并降低无效移动决策。实现见 `Assets/Scripts/BehaviorTree/Runtime/Scoring/RoleBasedPositionScoreCalculator.cs`（`DeduplicateCandidatePositions`、`FilterOverlappingPositions`、`FilterInvalidPositions`）。
+
 
 

@@ -126,6 +126,12 @@ public static class FootballConstants
     public static int AroundBallCandidateLayers = 2;
     public static float AroundBallCandidateLayerWidth = 1f;
     public static int AroundBallCandidatePointsPerLayer = 8;
+    // 防止策略抖动
+    public static float PositionDirectionBonusMax = 4f;
+    public static float PositionDirectionAlignExponent = 2f;
+    public static float PositionSwitchCostStartDistance = 0.5f;
+    public static float PositionSwitchCostPerMeter = 0.8f;
+    public static float PositionSwitchCostMax = 3f;
     #endregion
 
     #region MarkingTuning

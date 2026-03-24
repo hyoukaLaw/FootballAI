@@ -111,6 +111,8 @@ public class PlayerAI : MonoBehaviour
         _blackboard.StunTimer = 0f;
         _blackboard.DebugHasSelectedPosition = false;
         _blackboard.DebugSelectedPosition = Vector3.zero;
+        _blackboard.HasLastRoleBasedTarget = false;
+        _blackboard.LastRoleBasedTarget = Vector3.zero;
     }
 
     public void ResetBehaviorTree()

@@ -284,12 +284,14 @@ namespace BehaviorTree.Runtime
             List<Vector3> candidatePositions = GenerateCandidatePositionsCommon(player, context, 
                 role, currentPosition, myGoal, enemyGoal, ballPosition);
             List<PositionEvaluation> evaluations = EvaluatePositions(candidatePositions, currentPosition, role,
-                myGoal, enemyGoal, ballPosition, context, player);
+                myGoal, enemyGoal, ballPosition, context, player, blackboard);
             Vector3 bestPosition = SelectBestPosition(evaluations, currentPosition);
             if (blackboard != null)
             {
                 blackboard.DebugHasSelectedPosition = evaluations.Count > 0;
                 blackboard.DebugSelectedPosition = bestPosition;
+                blackboard.HasLastRoleBasedTarget = true;
+                blackboard.LastRoleBasedTarget = bestPosition;
             }
             float bestScore = float.MinValue;
             int bestCandidatesCount = 0;
@@ -311,17 +313,56 @@ namespace BehaviorTree.Runtime
         }
         
         private static List<PositionEvaluation> EvaluatePositions(List<Vector3> positions, Vector3 currentPosition, PlayerRole role,
-            Vector3 myGoal, Vector3 enemyGoal, Vector3 ballPosition, MatchContext context, GameObject player)
+            Vector3 myGoal, Vector3 enemyGoal, Vector3 ballPosition, MatchContext context, GameObject player,
+            FootballBlackboard blackboard)
         {
             List<PositionEvaluation> evaluations = new List<PositionEvaluation>();
+            Vector3 currentMoveDirection = GetCurrentMoveDirection(currentPosition, player, blackboard);
             foreach (var position in positions)
             {
                 float distanceFromCurrent = Vector3.Distance(currentPosition, position);
                 PositionEvaluation evaluation = CalculateContextAwareScoreCommon(position, role, myGoal, enemyGoal, ballPosition, context, player, distanceFromCurrent);
-                
+                float directionBonus = CalculateDirectionBonus(currentPosition, position, currentMoveDirection);
+                float switchCost = CalculateSwitchCost(position, blackboard);
+                evaluation.TotalScore = Mathf.Max(0f, evaluation.TotalScore + directionBonus - switchCost);
                 evaluations.Add(evaluation);
             }
             return evaluations;
+        }
+
+        private static Vector3 GetCurrentMoveDirection(Vector3 currentPosition, GameObject player,
+            FootballBlackboard blackboard)
+        {
+            Vector3 moveDirection = player.transform.forward;
+            moveDirection.y = 0f;
+            if (moveDirection.sqrMagnitude <= FootballConstants.FloatEpsilon)
+                return Vector3.forward;
+            return moveDirection.normalized;
+        }
+
+        private static float CalculateDirectionBonus(Vector3 currentPosition, Vector3 candidatePosition,
+            Vector3 currentMoveDirection)
+        {
+            Vector3 candidateDirection = candidatePosition - currentPosition;
+            candidateDirection.y = 0f;
+            if (candidateDirection.sqrMagnitude <= FootballConstants.FloatEpsilon)
+                return 0f;
+            float dot = Vector3.Dot(currentMoveDirection, candidateDirection.normalized);
+            float alignment = Mathf.Clamp01((dot + 1f) * 0.5f); // 把 [-1,1] 映射到 [0,1]：
+            float shapedAlignment = Mathf.Pow(alignment, FootballConstants.PositionDirectionAlignExponent);
+            return shapedAlignment * FootballConstants.PositionDirectionBonusMax;
+        }
+
+        private static float CalculateSwitchCost(Vector3 candidatePosition, FootballBlackboard blackboard)
+        {
+            if (blackboard == null || !blackboard.HasLastRoleBasedTarget)
+                return 0f;
+            float switchDistance = Vector3.Distance(candidatePosition, blackboard.LastRoleBasedTarget) -
+                FootballConstants.PositionSwitchCostStartDistance;
+            if (switchDistance <= 0f)
+                return 0f;
+            float switchCost = switchDistance * FootballConstants.PositionSwitchCostPerMeter;
+            return Mathf.Min(switchCost, FootballConstants.PositionSwitchCostMax);
         }
 
         private static Vector3 SelectBestPosition(List<PositionEvaluation> evaluations, Vector3 currentPosition)
