@@ -35,7 +35,7 @@ namespace BehaviorTree.Runtime
 
             // 4. 检查持球人是否是队友
             var teammates = Blackboard.MatchContext.GetTeammates(Blackboard.Owner);
-            if (teammates != null && teammates.Contains(ballHolder))
+            if (teammates.Contains(ballHolder))
             {
                 return NodeState.SUCCESS;
             }

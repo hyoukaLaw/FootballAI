@@ -75,7 +75,7 @@ namespace BehaviorTree.Runtime
                 return TeamRedPlayers;
             else if (TeamBluePlayers.Contains(player))
                 return TeamBluePlayers;
-            return null;
+            throw new System.InvalidOperationException($"[MatchContext] GetTeammates 失败，未找到球员: {player?.name}");
         }
 
         public List<GameObject> GetOpponents(GameObject player)
@@ -84,7 +84,7 @@ namespace BehaviorTree.Runtime
                 return TeamBluePlayers;
             else if (TeamBluePlayers.Contains(player))
                 return TeamRedPlayers;
-            return null;
+            throw new System.InvalidOperationException($"[MatchContext] GetOpponents 失败，未找到球员: {player?.name}");
         }
 
         // 我方要进攻的球门位置
