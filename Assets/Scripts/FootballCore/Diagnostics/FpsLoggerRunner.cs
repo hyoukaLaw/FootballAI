@@ -12,7 +12,7 @@ public class FpsLoggerRunner : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
-        FpsLoggerRunner existing = Object.FindObjectOfType<FpsLoggerRunner>();
+        FpsLoggerRunner existing = Object.FindAnyObjectByType<FpsLoggerRunner>();
         if (existing != null)
             return;
         GameObject runner = new GameObject("FpsLoggerRunner");

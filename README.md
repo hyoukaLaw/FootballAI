@@ -17,16 +17,18 @@
 - 搭建可复盘的调参闭环：通过多场对局结果观察策略变更的真实收益。
 
 ## 代码结构（当前）
-- `Assets/Scripts/FootballCore/Bootstrap/MatchManager.cs`：比赛编排入口（Orchestrator）。
+- `Assets/Scripts/FootballCore/MatchLogic/Bootstrap/MatchManager.cs` 负责比赛编排。
 - `Assets/Scripts/FootballCore/MatchLogic/Systems/MatchFlowSystem.cs`：比赛流程（暂停/恢复/开新局）。
 - `Assets/Scripts/FootballCore/MatchLogic/Systems/MatchStatsSystem.cs`：比分与统计。
 - `Assets/Scripts/FootballCore/MatchLogic/Systems/PossessionRefereeSystem.cs`：球权与裁判逻辑。
 - `Assets/Scripts/BehaviorTree`：行为树运行时、图节点与编辑工具。
 
 ## 运行方式
-1. 使用 Unity 打开项目。
+1. 在 Unity Hub 中用 Unity 6.5（`6000.5.2f1`）打开仓库根目录，等待包解析和资源导入完成。项目使用随仓库提供的 Odin 4.0.1.6 和已适配 Unity 6.5 的 xNode。
 2. 打开 `Assets/Scenes/SampleScene.unity`。
 3. 进入 Play 模式观察 5v5 对抗。
+
+首次导入三份中文字体可能需要数分钟。需要构建 Windows 版本时，在 File → Build Profiles 中选择 Windows，确认场景列表已启用 `SampleScene`，再执行 Build。建议输出到 `Builds/Unity6`，以免覆盖旧版本。
 
 ## 说明
 - AI 工具用于辅助重构与方案推演，最终代码设计、实现与调参由本人完成。

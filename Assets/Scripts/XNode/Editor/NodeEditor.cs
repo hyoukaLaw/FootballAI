@@ -41,10 +41,8 @@ namespace XNodeEditor {
             string[] excludes = { "m_Script", "graph", "position", "ports" };
 
 #if ODIN_INSPECTOR
-            InspectorUtilities.BeginDrawPropertyTree(objectTree, true);
             GUIHelper.PushLabelWidth(84);
             objectTree.Draw(true);
-            InspectorUtilities.EndDrawPropertyTree(objectTree);
             GUIHelper.PopLabelWidth();
 #else
 

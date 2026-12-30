@@ -12,11 +12,11 @@ public partial class MatchManager : MonoBehaviour
     // 方便任何地方都能访问 MatchManager.Instance
     public static MatchManager Instance { get; private set; }
     // --- 全局上下文 ---
-    public MatchContext Context;  // 全局上下文实例
+    [System.NonSerialized] public MatchContext Context;  // 全局上下文实例
 
     [Header("Scene References")]
     public GameObject Ball;
-    public BallController BallController;
+    [System.NonSerialized] public BallController BallController;
     // --- 新增：球门引用 ---
     public Transform RedGoal;  // 红方防守的球门（蓝方攻击目标）
     public Transform BlueGoal; // 蓝方防守的球门（红方攻击目标）
@@ -48,7 +48,7 @@ public partial class MatchManager : MonoBehaviour
     public int CurrentMatchNumber = 0; // 当前比赛场次
     public int TotalMatches = 20; // 总比赛场次
     [ShowInInspector] private MatchRuntimeState _runtimeState = new MatchRuntimeState();
-    public List<MatchResult> MatchHistory = new List<MatchResult>(); // 比赛历史记录
+    [System.NonSerialized] public List<MatchResult> MatchHistory = new List<MatchResult>(); // 比赛历史记录
     private List<string> _currentMatchScoreChanges = new List<string>(); // 当前比赛比分变动记录
     
     public UnityEvent<int, int> OnScoreChanged; // 红方分数, 蓝方分数
